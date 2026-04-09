@@ -1,0 +1,59 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // ===============================================================
+    // Assumed Data Model
+    // ===============================================================
+    //
+    // Collection: users
+    // Document ID: {uid}
+    // Fields:
+    //   - uid: string (required) - Firebase Auth UID
+    //   - trustScore: number (required) - 0-850
+    //   - tier: string (required) - Emerging/Growing/Trusted/Elite
+    //   - language: string - en/fr/sw/wo
+    //
+    // Collection: users/{uid}/transactions
+    // Fields:
+    //   - date: timestamp (required)
+    //   - amount: number (required)
+    //   - type: string
+    //
+    // Collection: users/{uid}/goals
+    // Fields:
+    //   - title: string
+    //   - targetAmount: number
+    //   - currentAmount: number
+    //
+    // ===============================================================
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isValidUser(data) {
+      return data.keys().hasAll(['uid', 'trustScore']) &&
+             data.uid == request.auth.uid &&
+             data.trustScore is number &&
+             data.trustScore >= 0 && data.trustScore <= 850;
+    }
+
+    match /users/{userId} {
+      allow read: if isOwner(userId);
+      allow create: if isOwner(userId) && isValidUser(request.resource.data);
+      allow update: if isOwner(userId) && isValidUser(request.resource.data);
+
+      match /transactions/{transactionId} {
+        allow read, write: if isOwner(userId);
+      }
+
+      match /goals/{goalId} {
+        allow read, write: if isOwner(userId);
+      }
+    }
+  }
+}

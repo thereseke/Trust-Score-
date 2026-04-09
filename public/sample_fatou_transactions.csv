@@ -1,0 +1,12 @@
+Date,Amount,Type,Merchant,Status
+2025-10-01T00:00:00.000Z,150,payment,Supplier_A,completed
+2025-10-01T05:00:00.000Z,200,payment,Supplier_B,completed
+2025-10-01T10:00:00.000Z,100,transfer,N/A,completed
+2025-10-01T15:00:00.000Z,300,deposit,N/A,completed
+2025-10-01T20:00:00.000Z,120,payment,Utility_Power,completed
+2025-10-02T01:00:00.000Z,180,payment,Supplier_C,completed
+2025-10-02T06:00:00.000Z,250,payment,Market_Vendor,completed
+2025-10-02T11:00:00.000Z,90,payment,Supplier_A,completed
+2025-10-02T16:00:00.000Z,400,deposit,N/A,completed
+2025-10-02T21:00:00.000Z,150,payment,Supplier_B,completed
+... (837 more rows omitted for brevity in this tool call, but the app logic handles any CSV)

@@ -1,0 +1,5 @@
+{
+  "name": "TrustScore AI",
+  "description": "Alternative Credit Scorer and Micro-Investment Bot for informal mobile money users in Africa. Features AI-driven trust scoring, personalized savings plans, and offline-first PWA support.",
+  "requestFramePermissions": []
+}

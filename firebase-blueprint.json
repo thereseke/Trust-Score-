@@ -1,0 +1,60 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Stores user trust score and basic metadata",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID" },
+        "displayName": { "type": "string" },
+        "trustScore": { "type": "number", "description": "0-850 AI generated score" },
+        "tier": { "type": "string", "enum": ["Emerging", "Growing", "Trusted", "Elite"] },
+        "lastAnalyzed": { "type": "string", "format": "date-time" },
+        "language": { "type": "string", "enum": ["en", "fr", "sw", "wo"] }
+      },
+      "required": ["uid", "trustScore"]
+    },
+    "Transaction": {
+      "title": "Transaction",
+      "description": "Mobile money transaction record",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "date": { "type": "string", "format": "date-time" },
+        "amount": { "type": "number" },
+        "type": { "type": "string", "enum": ["deposit", "withdrawal", "payment", "transfer"] },
+        "merchant": { "type": "string" },
+        "status": { "type": "string" }
+      },
+      "required": ["uid", "date", "amount"]
+    },
+    "SavingsGoal": {
+      "title": "Savings Goal",
+      "description": "User defined savings target",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "title": { "type": "string" },
+        "targetAmount": { "type": "number" },
+        "currentAmount": { "type": "number" },
+        "deadline": { "type": "string", "format": "date-time" },
+        "category": { "type": "string", "enum": ["Emergency", "Education", "Business", "Medical"] }
+      },
+      "required": ["uid", "title", "targetAmount"]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": {
+      "schema": "UserProfile",
+      "description": "User profile and score data"
+    },
+    "/users/{uid}/transactions/{transactionId}": {
+      "schema": "Transaction",
+      "description": "User transaction history"
+    },
+    "/users/{uid}/goals/{goalId}": {
+      "schema": "SavingsGoal",
+      "description": "User savings goals"
+    }
+  }
+}
